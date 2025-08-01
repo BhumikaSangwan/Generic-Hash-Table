@@ -10,13 +10,18 @@ class Hash {
         int size;
         int threshold;
         int insertedCount;
+        bool allowResize;
         Node<K, T>** table;
-        int getHashIdx(K val);
+        int getHashIdx(int val);
+        int getHashIdx(float val);
+        int getHashIdx(std::string val);
+        int getHashIdx(char* val);
         void resizeTable();
         void deallocateTable();
     public : 
         Hash();
         Hash(int size);
+        Hash(const Hash<K, T>& obj);
         ~Hash();
         void insert(K key, T val);
         void remove(K key);
